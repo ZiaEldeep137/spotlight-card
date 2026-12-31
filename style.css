@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #050810;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1100px;
+}
+
+.card {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  width: 320px;
+  min-height: 280px;
+  background: #0b1020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 36px 30px;
+  cursor: pointer;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--x) var(--y), rgba(56, 132, 255, 0.35), rgba(56, 132, 255, 0.12) 40%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  background: rgba(56, 132, 255, 0.12);
+  border: 1px solid rgba(56, 132, 255, 0.35);
+  border-radius: 14px;
+}
+
+.card h2 {
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.card p {
+  color: #9aa7bd;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.card a {
+  color: #4da3ff;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
